@@ -44,61 +44,6 @@ MONGODB_URI=mongodb://localhost:27017/analytics_db
 # Integración de Servicios
 BILLING_SERVICE_URL=http://localhost:8000
 
-# Autenticación JWT (si es necesario)
-JWT_SECRET=tu-clave-secreta
-JWT_EXPIRATION=24h
-
-# Límites de Tasa
-THROTTLE_TTL=60
-THROTTLE_LIMIT=100
-```
-
-## Endpoints de la API
-
-### Analítica
-
-1. Obtener Métricas de Facturas
-```http
-GET /api/analytics/invoice-metrics
-Authorization: Bearer <tu-token>
-
-Respuesta:
-{
-    "totalInvoices": 150,
-    "averageAmount": 1250.75,
-    "topProducts": [
-        {
-            "productId": "123",
-            "name": "Producto A",
-            "totalSales": 45
-        }
-    ],
-    "periodMetrics": {
-        "daily": [...],
-        "monthly": [...]
-    }
-}
-```
-
-2. Obtener Análisis de Clientes
-```http
-GET /api/analytics/client-metrics
-Authorization: Bearer <tu-token>
-
-Respuesta:
-{
-    "totalClients": 50,
-    "activeClients": 35,
-    "topClients": [
-        {
-            "clientId": "456",
-            "name": "Cliente B",
-            "totalPurchases": 25,
-            "totalAmount": 12500.00
-        }
-    ]
-}
-```
 
 ## Desarrollo
 
@@ -113,19 +58,6 @@ npm run start:dev
 
 # Modo depuración
 npm run start:debug
-```
-
-Ejecutar pruebas:
-
-```bash
-# Pruebas unitarias
-npm run test
-
-# Pruebas E2E
-npm run test:e2e
-
-# Cobertura de pruebas
-npm run test:cov
 ```
 
 ## Despliegue en Producción
@@ -196,42 +128,6 @@ pm2 logs analytics-service
 
 ```bash
 pm2 monit
-```
-
-3. Ver métricas de la aplicación en:
-
-```
-http://tu-dominio/metrics
-```
-
-### Verificación de Salud
-
-El servicio proporciona endpoints de verificación de salud:
-
-```http
-GET /health
-Respuesta: 
-{
-    "status": "ok",
-    "version": "1.0.0",
-    "uptime": "2d 4h 30m"
-}
-
-GET /health/detailed
-Respuesta:
-{
-    "status": "ok",
-    "services": {
-        "database": "conectado",
-        "billing": "respondiendo",
-        "cache": "operativo"
-    },
-    "metrics": {
-        "memory": "234MB",
-        "cpu": "2.3%",
-        "requests": "150/min"
-    }
-}
 ```
 
 ## Soporte
